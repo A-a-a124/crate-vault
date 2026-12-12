@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Crate Vault</title>
+<meta name="description" content="Seven crates in one warehouse. Open one and its project comes to life.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2305070c'/><rect x='6' y='9' width='20' height='16' fill='none' stroke='%23ffc56b' stroke-width='2.4'/><path d='M6 14h20' stroke='%23ffc56b' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="boot">
+<main id="stage" aria-label="Warehouse with seven crates">
+  <div id="pic">
+    <div id="homes"></div>
+    <div id="vids"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div id="fade"></div>
+    <i class="lb"></i><i class="lb low"></i>
+    <svg id="hit" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+    <section id="panel" aria-live="polite">
+      <p class="num"></p><h2></h2><h3></h3><p class="txt"></p>
+      <div class="acts"><button id="read" class="open">View brief</button> <a class="open alt" target="_blank" rel="noopener">Open the project</a></div>
+      <p class="where"></p>
+    </section>
+    <section id="brief" aria-label="Project brief" inert>
+      <header><b class="who"></b><span class="count"></span><button class="x ghost">Close</button></header>
+      <div class="slide" aria-live="polite"></div>
+      <footer><button class="bk ghost">Back</button><div class="dots"></div><button class="nx ghost">Next page</button><a class="open" target="_blank" rel="noopener">Open the project</a></footer>
+    </section>
+    <p id="words" aria-live="polite"></p>
+    <section id="end" inert><h2></h2><p></p><b></b><button class="ghost">Back to the crates</button></section>
+  </div>
+</main>
+<dialog id="zoom"><img alt=""><span>Click to close</span></dialog>
+<div id="intro">
+  <h1>The crate vault</h1>
+  <p>Every crate holds something I built for this team. Open one and its world comes to life.</p>
+  <div><button id="go" class="open" disabled>Loading</button> <button id="gos" class="ghost" hidden>Enter with sound</button></div>
+</div>
+<p id="wait" role="status" hidden>Loading the next scene</p>
+<button id="skip" class="ghost" hidden>Skip intro</button>
+<nav id="list" aria-label="Questions"></nav>
+<nav id="bar" aria-label="Controls">
+  <button id="back" class="ghost">All crates</button>
+  <button id="prev" class="ghost" aria-label="Previous crate">Previous</button>
+  <button id="next" class="ghost" aria-label="Next crate">Next</button>
+  <button id="tour" class="ghost">Play tour</button>
+  <button id="bye" class="ghost">Farewell</button>
+  <button id="snd" class="ghost" aria-pressed="false">Sound off</button>
+  <button id="full" class="ghost">Full screen</button>
+</nav>
+<footer>Concept prototypes. Designed by Abdullah Aladhyani</footer>
+<script src="mood.js?v=1"></script>
+<script src="brief.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="story.js?v=1"></script>
+</body>
+</html>
