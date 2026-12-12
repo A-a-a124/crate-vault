@@ -54,7 +54,7 @@ const BRIEF = [
     ['What is it worth?', 'Warehouses side by side, and a calculator for the savings using your own figures.', 'br-value'],
     ['What it means for us', [['Benefit', 'Use what we already have before waiting months for a new part.'], ['Data today', 'Sample catalogue with SAP-style material numbers.'], ['Rule', 'It only advises. An engineer approves every alternative.'], ['Next step', 'Try one family, such as mechanical seals, with real specifications.']]],
   ],
-  [ // Procurement Copilot
+  [ // Procurement Advisor
     ['First question: do we need to buy?', 'If something we already own does the job, the answer is a clear Don’t buy.', 'co-dont'],
     ['The decision, like a boarding pass', 'Supplier, route, order date, quantity, typical arrival and worst case. One card, one answer.', 'co-pass'],
     ['The route home, and when to order', 'A map of every route to Yanbu, and a grid with the cost of each order date and quantity.', 'co-map'],

@@ -5,7 +5,7 @@ const D = [
   ['What could stop us?', 'SPOF Finder', 'Finds the single part that could stop a critical machine on a normal day, and explains why.', 'https://a-a-a124.github.io/spof-finder/'],
   ['What if the sea closes?', 'Resilience Shield', 'Simulates a crisis such as Hormuz or Bab el-Mandeb closing, and shows which parts run out first.', 'https://a-a-a124.github.io/resilience-shield/'],
   ['What else could work?', 'Materials Brain', 'Finds other parts that can do the same job, rated proven, tested or theoretical.', 'https://a-a-a124.github.io/materials-brain/'],
-  ['How do we get it?', 'Procurement Copilot', 'Compares suppliers, routes and order dates, then gives the buying team one clear decision.', '../procurement-copilot/out/copilot.html'],
+  ['How do we get it?', 'Procurement Advisor', 'Compares suppliers, routes and order dates, then gives the buying team one clear decision.', '../procurement-advisor/out/advisor.html'],
   ['Is there enough foam?', 'FoamIntel', 'Follows firefighting foam supply, prices and site readiness, from public sources.', 'https://a-a-a124.github.io/foamintel/'],
 ];
 // crate outlines in the home picture (1600 x 900), from the render camera
