@@ -120,6 +120,10 @@ footer { position: fixed; left: 22px; bottom: 24px; font-size: 13px; color: var(
 .bye #words.on { opacity: 1; }
 #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw; padding: 0 12%; text-align: center; background: rgba(2, 3, 6, .66); opacity: 0; visibility: hidden; transition: opacity 2.2s, visibility 2.2s; }
 .ended #end { opacity: 1; visibility: visible; }
+/* the thank-you sits top left over the picture while the camera keeps moving in on the helmet */
+.bye #end { align-items: flex-start; justify-content: flex-start; gap: 1cqw; padding: 6cqw 0 0 6cqw; text-align: left; background: linear-gradient(100deg, rgba(2, 3, 6, .62), rgba(2, 3, 6, .22) 48%, rgba(2, 3, 6, 0) 72%); }
+.bye #end p { max-width: 26cqw; text-wrap: balance; } .bye .lb { display: none; }
+.ended #end button { animation: late .9s 11s both; } @keyframes late { from { opacity: 0; } } #end b:empty { display: none; }
 #end h2 { margin: 0; font-size: max(28px, 5cqw); font-weight: 600; } #end p { margin: 0; max-width: 34em; font-size: max(14px, 1.6cqw); line-height: 1.5; color: #e7dccb; text-wrap: balance; } #end b { font-size: max(16px, 1.9cqw); font-weight: 600; color: var(--gold); } #end button { margin-top: 1.6cqw; }
 .bye > footer { visibility: hidden; }
 
@@ -133,6 +137,7 @@ footer { position: fixed; left: 22px; bottom: 24px; font-size: 13px; color: var(
   #brief h2 { margin: 16px 0 6px; font-size: 22px; } #brief .slide p { font-size: 16px; } #brief .last { padding: 18px 20px; align-content: start; } #brief .last h2 { margin: 10px 0 22px; font-size: 26px; } #brief dl { grid-template-columns: 1fr; gap: 4px; font-size: 16px; } #brief dd { margin-bottom: 14px; }
   #brief footer { flex-wrap: wrap; padding-bottom: 18px; } #brief .dots { order: -1; flex: 1 1 100%; } #brief footer .ghost, #brief footer .open { flex: 1; text-align: center; }
   #words, #end { bottom: auto; } #words { top: 43vw; } #end { height: 56.25vw; gap: 8px; padding: 0 6%; } #end h2 { font-size: 24px; } #end p { font-size: 13px; } #end button { margin: 0; padding: 7px 12px; }
+  .bye #end { gap: 5px; padding: 4.5vw 0 0 5vw; } .bye #end h2 { font-size: 7.4vw; } .bye #end p { max-width: 30vw; font-size: 3.2vw; line-height: 1.35; } .bye #end button { margin-top: 4px; padding: 5px 10px; font-size: 3.2vw; }
 }
 
 #wait { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0; padding: 9px 16px; border-radius: 4px; background: rgba(4, 7, 12, .9); border: 1px solid var(--gold); font-size: 14px; z-index: 5; }

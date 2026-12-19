@@ -1,14 +1,8 @@
 // The brief beside each crate, and the farewell.
-// Farewell lines: [from second, to second, text]. Edit the words freely.
-const BYE = [
-  [0.9, 4.0, 'I came here to learn.'],
-  [4.5, 7.4, 'So I built what I could.'],
-  [9.4, 13.2, 'Seven crates. Seven answers.'],
-  [14.4, 18.6, 'I gave it everything I had.'],
-  [21.0, 25.0, 'Thank you for trusting me.'],
-  [26.6, 30.6, 'The crates are yours now.'],
-];
-const BYE_END = ['The lights stay on.', 'Thank you to my manager, and to every colleague who helped me along the way.', 'Abdullah Aladhyani'];
+// Farewell: the engineer far away in the sunlit door, then the focus moves to the helmet on the crate as the camera pushes in,
+// and the thank-you from BYE_AT seconds. No music, no other words. Edit the words freely; an empty third line shows nothing.
+const BYE_END = ['Thank you', 'To my supervisor, my manager, and my colleagues.', ''];
+const BYE_AT = 2;
 
 const Brief = (() => {
   const box = $('#brief'), shot = $('#zoom'); let door = -1, pg = 0;
@@ -34,9 +28,11 @@ const Brief = (() => {
 
 async function farewell() {
   if (busy) return; stopTour(); if (at >= 0) { Brief.close(); await leave(); } busy = true; showHome(3); await Promise.all([Mood.settle(), need('bye'), wait(380)]);
-  const w = $('#words'), card = $('#end'); mode('film bye'); $('#skip').textContent = 'Skip'; $('#skip').hidden = still; let last = '';
-  await play('bye', 'media/bye.jpg', t => { const l = BYE.find(b => t >= b[0] && t < b[1]), s = l ? l[2] : ''; if (s != last) { last = s; if (s) w.textContent = s; w.classList.toggle('on', !!s); } });
-  w.classList.remove('on'); $('#skip').hidden = true; card.querySelector('h2').textContent = BYE_END[0]; card.querySelector('p').textContent = BYE_END[1]; card.querySelector('b').textContent = BYE_END[2]; mode('film bye ended'); card.inert = false; card.querySelector('button').focus({ preventScroll: true });
+  const card = $('#end'); ['h2', 'p', 'b'].forEach((t, k) => { card.querySelector(t).textContent = BYE_END[k]; });
+  mode('film bye'); $('#skip').textContent = 'Skip'; $('#skip').hidden = still; let said = false;
+  const say = () => { if (said) return; said = true; $('#skip').hidden = true; mode('film bye ended'); card.inert = false; };
+  await play('bye', 'media/bye.jpg?v=3', t => { if (t >= BYE_AT) say(); });
+  say(); if (B.classList.contains('ended')) card.querySelector('button').focus({ preventScroll: true });
 }
 $('#end button').onclick = async () => { $('#end').inert = true; mode('home'); await wait(60); if (cur) cur.remove(); cur = null; busy = false; Mood.rest(); };
 $('#bye').onclick = farewell; $('#read').onclick = () => { stopTour(); Brief.open(at); };
